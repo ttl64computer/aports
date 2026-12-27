@@ -1,0 +1,29 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [master, 3.23-stable, 3.24-stable, 3.25-stable]
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BRANCH: ${{ matrix.branch }}
+    steps:
+      - name: Create the branch if missing
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/branches/$BRANCH" --silent 2>/dev/null && exit 0
+          sha=$(gh api "repos/alpinelinux/aports/commits/$BRANCH" --jq .sha)
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$sha" --silent
+
+      - name: Fast-forward from upstream
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/merge-upstream" -f branch="$BRANCH" --silent
