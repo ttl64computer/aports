@@ -1,8 +1,15 @@
-diff --git a/Cargo.lock b/Cargo.lock
-index 3c9e5c6..2449df3 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -666,9 +666,9 @@ checksum = "b6a15a2fa0bfda9361941c45550896ae87b15cc6c8c939ea350079670332e211"
+@@ -557,7 +557,7 @@
+  "document-features",
+  "mio",
+  "parking_lot",
+- "rustix 1.1.4",
++ "rustix 1.1.6",
+  "serde",
+  "signal-hook",
+  "signal-hook-mio",
+@@ -2505,9 +2505,9 @@
  
  [[package]]
  name = "rustix"
@@ -12,5 +19,14 @@ index 3c9e5c6..2449df3 100644
 -checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
 +checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
  dependencies = [
-  "bitflags 2.11.0",
+  "bitflags 2.11.1",
   "errno",
+@@ -3115,7 +3115,7 @@
+  "fastrand",
+  "getrandom 0.4.2",
+  "once_cell",
+- "rustix 1.1.4",
++ "rustix 1.1.6",
+  "windows-sys 0.61.2",
+ ]
+ 
